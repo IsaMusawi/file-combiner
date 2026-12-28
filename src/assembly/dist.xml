@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0
+          https://maven.apache.org/xsd/assembly-2.2.0.xsd">
+    <id>dist</id>
+    <formats>
+        <format>zip</format>
+    </formats>
+    <includeBaseDirectory>true</includeBaseDirectory>
+    <baseDirectory>file-combine-${project.version}</baseDirectory>
+
+    <fileSets>
+        <!-- Fat/Uber JAR -->
+        <fileSet>
+            <directory>${project.build.directory}</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>app.jar</include>
+            </includes>
+        </fileSet>
+
+        <!-- Custom minimal JRE hasil jlink -->
+        <fileSet>
+            <directory>${project.build.directory}/jre</directory>
+            <outputDirectory>/jre</outputDirectory>
+            <fileMode>0755</fileMode>
+        </fileSet>
+
+        <!-- Launcher Windows (CRLF) -->
+        <fileSet>
+            <directory>${project.basedir}/scripts</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>run.bat</include>
+            </includes>
+            <lineEnding>crlf</lineEnding>
+            <fileMode>0755</fileMode>
+        </fileSet>
+
+        <!-- Launcher Linux/macOS (LF, executable) -->
+        <fileSet>
+            <directory>${project.basedir}/scripts</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>run.sh</include>
+            </includes>
+            <lineEnding>lf</lineEnding>
+            <fileMode>0755</fileMode>
+        </fileSet>
+    </fileSets>
+</assembly>
